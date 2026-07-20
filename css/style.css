@@ -857,10 +857,13 @@ footer p{
 
 }
 
-#menuButton{
+.logo img{
 
-    position:relative;
+    width:46px;
+    height:46px;
 
-    z-index:1001;
+    border-radius:50%;
+
+    object-fit:cover;
 
 }
