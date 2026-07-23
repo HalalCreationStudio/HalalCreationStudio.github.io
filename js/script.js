@@ -61,6 +61,51 @@ themeSelect.addEventListener("change", () => {
 });
 
 /* ==========================================================
+   UI CHANGER Config
+========================================================== */
+
+const uiSelect =
+document.getElementById("uiSelect");
+
+
+/* ==========================================================
+   UI SWITCHER
+========================================================== */
+
+uiSelect.addEventListener("change",()=>{
+
+    body.classList.remove(
+        "classic-ui",
+        "jelly-ui"
+    );
+
+    body.classList.add(
+        uiSelect.value + "-ui"
+    );
+
+    localStorage.setItem(
+        "ui",
+        uiSelect.value
+    );
+
+});
+
+
+/* ==========================================================
+   DEFAULT UI
+========================================================== */
+
+const savedUI =
+localStorage.getItem("ui") || "classic";
+
+body.classList.add(
+    savedUI + "-ui"
+);
+
+uiSelect.value = savedUI;
+
+
+/* ==========================================================
    FADE ANIMATION
 ========================================================== */
 
@@ -153,7 +198,6 @@ window.addEventListener("scroll", () => {
 
 });
 
-
 /* ==========================================================
    NAVBAR SCROLL EFFECT
 ========================================================== */
@@ -161,14 +205,28 @@ window.addEventListener("scroll", () => {
 const navbar =
 document.querySelector(".navbar");
 
+const navbarShell =
+document.querySelector(".navbar-shell");
+
+
 window.addEventListener("scroll",()=>{
+
+    const scrolled = window.scrollY > 60;
+
 
     navbar.classList.toggle(
         "scrolled",
-        window.scrollY>60
+        scrolled
+    );
+
+
+    navbarShell.classList.toggle(
+        "scrolled",
+        scrolled
     );
 
 });
+
 
 /* ==========================================================
    SMOOTH SCROLL
@@ -199,62 +257,142 @@ navItems.forEach(link=>{
 
 });
 
-// /* ==========================================================
-//    HACKER MODE
-// ========================================================== */
 
-// function hackerGreeting(){
 
-//     if(!body.classList.contains("hacker")) return;
-
-//     console.clear();
-
-//     console.log(`
-// ██╗  ██╗ ██████╗
-// ██║  ██║██╔════╝
-// ███████║██║     
-// ██╔══██║██║     
-// ██║  ██║╚██████╗
-// ╚═╝  ╚═╝ ╚═════╝
-
-// Halal Creation Studio
-
-// Access Granted.
-// `);
-
-// }
-
-// themeSelect.addEventListener(
-// "change",
-// hackerGreeting
-// );
-
-// hackerGreeting();
 
 // /* ==========================================================
-//    PAGE LOADED
+//    wobble!
 // ========================================================== */
 
-// window.addEventListener("load",()=>{
+let detached = false;
 
-//     document.body.classList.add("loaded");
+window.addEventListener("scroll", () => {
 
-// });
+    const shouldDetach = window.scrollY > 60;
 
-// /* ==========================================================
-//    CONSOLE MESSAGE
-// ========================================================== */
+    navbar.classList.toggle("scrolled", shouldDetach);
+    navbarShell.classList.toggle("scrolled", shouldDetach);
 
-// console.log(
+    if (body.classList.contains("jelly-ui") && shouldDetach && !detached) {
+        
+        // Remove existing animation
+        navbarShell.classList.remove("jelly-wobble");
+        
+        // Force reflow
+        void navbarShell.offsetHeight;
+        
+        // Add wobble class to shell (which triggers animation on inner navbar)
+        navbarShell.classList.add("jelly-wobble");
 
-// "%cWelcome to HC Studio!",
-// "font-size:18px;color:#22D3EE;font-weight:bold"
+        setTimeout(() => {
+            navbarShell.classList.remove("jelly-wobble");
+        }, 850);
+    }
 
-// );
+    detached = shouldDetach;
 
-// console.log(
+});
 
-// "%cIf you're reading this, you're probably a developer. Welcome! 🚀",
-// "color:#888;font-size:13px;"
 
-// );
+
+/* ==========================================================
+   NEWTON'S FIRST LAW – SQUASH ON SCROLL (All Interactables)
+========================================================== */
+
+let lastScrollY = window.scrollY;
+let lastTime = Date.now();
+let squash = 1;
+let resetTimer = null;
+
+function updateSquash() {
+    const now = Date.now();
+    const dt = Math.max(now - lastTime, 16);
+    const dy = window.scrollY - lastScrollY;
+    const velocity = dy / dt; // pixels per ms
+
+    // Clamp velocity
+    const absVel = Math.min(Math.abs(velocity), 5.0);
+    // Quadratic mapping: max 30% squash (0.70) at max velocity
+    const normalized = absVel / 5.0;
+    const compression = normalized * normalized * 0.30;
+    squash = 1 - compression;
+    squash = Math.max(0.70, squash); // clamp to 0.70 minimum
+
+    document.body.style.setProperty('--squash', squash);
+
+    lastScrollY = window.scrollY;
+    lastTime = now;
+    requestAnimationFrame(updateSquash);
+}
+
+updateSquash();
+
+// Spring back when scrolling stops
+window.addEventListener('scroll', () => {
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+        document.body.style.setProperty('--squash', 1);
+    }, 150);
+});
+
+
+
+/* ==========================================================
+   HACKER MODE
+========================================================== */
+
+function hackerGreeting(){
+
+    if(!body.classList.contains("hacker")) return;
+
+    console.clear();
+
+    console.log(`
+██╗  ██╗ ██████╗
+██║  ██║██╔════╝
+███████║██║     
+██╔══██║██║     
+██║  ██║╚██████╗
+╚═╝  ╚═╝ ╚═════╝
+
+Halal Creation Studio
+
+Access Granted.
+`);
+
+}
+
+themeSelect.addEventListener(
+"change",
+hackerGreeting
+);
+
+hackerGreeting();
+
+/* ==========================================================
+   PAGE LOADED
+========================================================== */
+
+window.addEventListener("load",()=>{
+
+    document.body.classList.add("loaded");
+
+});
+
+/* ==========================================================
+   CONSOLE MESSAGE
+========================================================== */
+
+console.log(
+
+"%cWelcome to HC Studio!",
+"font-size:18px;color:#22D3EE;font-weight:bold"
+
+);
+
+console.log(
+
+"%cIf you're reading this, you're probably a developer. Welcome! 🚀",
+"color:#888;font-size:13px;"
+
+);

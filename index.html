@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,7 +34,9 @@
 
 <div class="background-grid"></div>
 
-<header class="navbar">
+<div class="navbar-shell"> 
+
+    <header class="navbar interactable">
 
     <a href="#home" class="logo">
 
@@ -82,6 +83,17 @@
             </option>
 
         </select>
+        <select id="uiSelect">
+
+            <option value="classic">
+                🖥 Classic
+            </option>
+        
+            <option value="jelly">
+                🪼 JellyUI
+            </option>
+        
+        </select>
 
         <button id="menuButton"
                 aria-label="Open Navigation">
@@ -93,6 +105,10 @@
     </div>
 
 </header>
+
+</div>
+
+
 
 <main>
 
@@ -106,7 +122,7 @@
 
     <div class="hero-content">
 
-        <span class="badge">
+        <span class="badge interactable">
 
             🚧 Website Under Active Development
 
@@ -135,14 +151,14 @@
         <div class="hero-buttons">
 
             <a href="#about"
-               class="primary-button">
+               class="primary-button interactable">
 
                 Learn More
 
             </a>
 
             <a href="#contact"
-               class="secondary-button">
+               class="secondary-button interactable">
 
                 Contact
 
@@ -180,7 +196,7 @@
 
     <div class="card-grid">
 
-        <article class="card">
+        <article class="card interactable">
 
             <h3>Applications</h3>
 
@@ -192,7 +208,7 @@
 
         </article>
 
-        <article class="card">
+        <article class="card interactable">
 
             <h3>Educational</h3>
 
@@ -205,7 +221,7 @@
 
         </article>
 
-        <article class="card">
+        <article class="card interactable">
 
             <h3>Coming Soon</h3>
 
@@ -245,7 +261,7 @@
 
     </div>
 
-    <div class="coming-soon-box">
+    <div class="coming-soon-box interactable">
 
         🚀 Game projects are coming soon.
 
@@ -313,29 +329,29 @@
 
     <div class="contact-grid">
 
-        <a href="#">
+        <a href="https://github.com/HalalCreationStudio" target="_blank" rel="noopener noreferrer"  class="interactable">
 
             GitHub
 
         </a>
 
-        <a href="#">
+        <a href="https://www.facebook.com/profile.php?id=61573933058336" target="_blank" rel="noopener noreferrer"  class="interactable">
 
             Facebook
 
         </a>
 
-        <a href="#">
+        <a href="https://www.youtube.com/@HalalCreationStudio" target="_blank" rel="noopener noreferrer"  class="interactable">
 
             YouTube
 
         </a>
 
-        <a href="mailto:">
+        <!-- <a href="mailto:" target="_blank" rel="noopener noreferrer"  class="interactable">
 
             Email
 
-        </a>
+        </a> -->
 
     </div>
 
@@ -363,4 +379,3 @@
 
 </body>
 </html>
-```
